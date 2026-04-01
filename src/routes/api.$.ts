@@ -1,14 +1,8 @@
-import { Elysia } from "elysia";
-
+import { elysiaRouter } from "#/api/elysia.ts";
 import { createFileRoute } from "@tanstack/react-router";
 
-const app = new Elysia({
-  prefix: "/api",
-})
-  .get("/", "Hello Elysia!")
-  .get("/foo", "bar");
-
-const handle = ({ request }: { request: Request }) => app.fetch(request);
+const handle = ({ request }: { request: Request }) =>
+  elysiaRouter.fetch(request);
 
 export const Route = createFileRoute("/api/$")({
   server: {
