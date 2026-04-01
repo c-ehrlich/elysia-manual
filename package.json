@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@elysiajs/eden": "^1.4.9",
+    "@elysiajs/openapi": "^1.4.14",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/react-devtools": "latest",
     "@tanstack/react-router": "latest",

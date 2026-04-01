@@ -1,11 +1,11 @@
 import { Elysia } from "elysia";
-import { fooRoute } from "./routes/foo";
-import { indexRoute } from "./routes";
+import { greetingRoute } from "./routes/greeting";
+import { openapi } from "@elysiajs/openapi";
 
 export const elysiaRouter = new Elysia({
   prefix: "/api",
 })
-  .get("/", indexRoute)
-  .get("/foo", fooRoute);
+  .use(openapi())
+  .use(greetingRoute);
 
 export type ElysiaRouter = typeof elysiaRouter;
