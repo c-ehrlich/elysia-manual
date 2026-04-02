@@ -1,4 +1,5 @@
-import { Elysia, t } from "elysia";
+import { Elysia } from "elysia";
+import z from "zod";
 
 export const secretGreetingRoute = new Elysia({
   prefix: "secret-greeting",
@@ -8,9 +9,9 @@ export const secretGreetingRoute = new Elysia({
     return { greeting: `hello ${query.name}` };
   },
   {
-    query: t.Object({ name: t.String() }),
+    query: z.object({ name: z.string().describe("The person to be greeted") }),
     response: {
-      200: t.Object({ greeting: t.String() }),
+      200: z.object({ greeting: z.string().describe("The greeting") }),
     },
     detail: { hide: true },
   },
